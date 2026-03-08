@@ -64,9 +64,15 @@ Código de Erro 0xc0000064: Identificado através do campo subStatus. Este códi
 -------
 Mapeamento MITRE ATT&CK:
 
-Tática:	Defense Evasion, Persistence, Privilege Escalation, Initial Access, Impact
+rule.mitre.id
+T1078, T1531
+	
+rule.mitre.tactic
+Defense Evasion, Persistence, Privilege Escalation, Initial Access, Impact
+	
+rule.mitre.technique
+Valid Accounts, Account Access Removal
 
-Técnica: T1078 e T1531
 -------
 
 Ferramentas Utilizadas:
