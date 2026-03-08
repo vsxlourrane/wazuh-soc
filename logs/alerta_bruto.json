@@ -1,0 +1,113 @@
+{
+  "agent": {
+    "ip": "127.0.0.1",
+    "name": "Meu-Computador-SOC",
+    "id": "001"
+  },
+  "manager": {
+    "name": "wazuh.manager"
+  },
+  "data": {
+    "win": {
+      "eventdata": {
+        "subjectLogonId": "0x0",
+        "ipAddress": "::1",
+        "authenticationPackageName": "NTLM",
+        "workstationName": "LOURRANNY",
+        "subStatus": "0xc0000064",
+        "logonProcessName": "NtLmSsp",
+        "targetUserName": "usuario_falso_ataque",
+        "keyLength": "0",
+        "subjectUserSid": "S-1-0-0",
+        "processId": "0x0",
+        "ipPort": "54884",
+        "failureReason": "%%2313",
+        "targetUserSid": "S-1-0-0",
+        "logonType": "3",
+        "status": "0xc000006d"
+      },
+      "system": {
+        "eventID": "4625",
+        "keywords": "0x8010000000000000",
+        "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+        "level": "0",
+        "channel": "Security",
+        "opcode": "0",
+        "message": "\"Falha no logon de uma conta.\r\n\r\nRequerente:\r\n\tIdentificação de segurança:\t\tS-1-0-0\r\n\tNome da conta:\t\t-\r\n\tDomínio da conta:\t\t-\r\n\tIdentificação de logon:\t\t0x0\r\n\r\nTipo de logon:\t\t\t3\r\n\r\nConta cujo logon falhou:\r\n\tIdentificação de segurança:\t\tS-1-0-0\r\n\tNome da conta:\t\tusuario_falso_ataque\r\n\tDomínio da conta:\t\t-\r\n\r\nInformações da falha:\r\n\tRazão da falha:\t\tNome de usuário desconhecido ou senha incorreta.\r\n\tStatus:\t\t\t0xC000006D\r\n\tSubstatus:\t\t0xC0000064\r\n\r\nInformações do processo:\r\n\tID de processo do chamador:\t0x0\r\n\tNome de processo do chamador:\t-\r\n\r\nInformações da rede:\r\n\tNome da estação de trabalho:\tLOURRANNY\r\n\tEndereço da rede de origem:\t::1\r\n\tPorta de origem:\t\t54884\r\n\r\nInformações detalhadas da autenticação:\r\n\tProcesso de logon:\t\tNtLmSsp \r\n\tPacote de autenticação:\tNTLM\r\n\tServiços transitados:\t-\r\n\tNome do pacote (somente NTLM):\t-\r\n\tComprimento da chave:\t\t0\r\n\r\n:Este evento é gerado quando uma solicitação de logon falha. Ele é gerado no computador em houve a tentativa de acesso.\r\n\r\nOs campos do assunto indicam a Conta Sistema Local que solicitou o logon. Comumente, isto é um serviço como o de servidor ou um processo local como Winlogon.exe ou Services.exe.\r\n\r\nO campo tipo de logon indica o tipo de logon ocorrido. Os tipos mais comuns são 2 (interativo) e 3 (em rede).\r\n\r\nOs campos de informações do processo indicam qual conta ou processo do sistema solicitaram o logon.\r\n\r\nOs campos informações de rede indicam onde a solicitação de logon remoto se originou. O nome da estação de trabalho nem sempre está disponível e pode ser deixado em branco em alguns casos.\r\n\r\nOs campos de informações de autenticação fornecem informações detalhadas sobre esta solicitação específica de logon.\r\n\t- Serviços transitados indicam qual serviço intermediário participou desta solicitação de logon.\r\n\t- Nome de pacote indica qual subprotocolo foi usado, entre os protocolos NTLM.\r\n\t- Comprimento da chave indica o comprimento da chave da sessão gerada. Ele será 0 se nenhuma chave de sessão foi solicitada.\"",
+        "version": "0",
+        "systemTime": "2026-03-08T22:04:41.9499169Z",
+        "eventRecordID": "1009208",
+        "threadID": "20336",
+        "computer": "Lourranny",
+        "task": "12544",
+        "processID": "1220",
+        "severityValue": "AUDIT_FAILURE",
+        "providerName": "Microsoft-Windows-Security-Auditing"
+      }
+    }
+  },
+  "rule": {
+    "mail": false,
+    "level": 5,
+    "hipaa": [
+      "164.312.b"
+    ],
+    "pci_dss": [
+      "10.2.4",
+      "10.2.5"
+    ],
+    "tsc": [
+      "CC6.1",
+      "CC6.8",
+      "CC7.2",
+      "CC7.3"
+    ],
+    "description": "Logon failure - Unknown user or bad password.",
+    "groups": [
+      "windows",
+      "windows_security",
+      "authentication_failed"
+    ],
+    "nist_800_53": [
+      "AC.7",
+      "AU.14"
+    ],
+    "gdpr": [
+      "IV_32.2",
+      "IV_35.7.d"
+    ],
+    "firedtimes": 2,
+    "mitre": {
+      "technique": [
+        "Valid Accounts",
+        "Account Access Removal"
+      ],
+      "id": [
+        "T1078",
+        "T1531"
+      ],
+      "tactic": [
+        "Defense Evasion",
+        "Persistence",
+        "Privilege Escalation",
+        "Initial Access",
+        "Impact"
+      ]
+    },
+    "id": "60122",
+    "gpg13": [
+      "7.1"
+    ]
+  },
+  "decoder": {
+    "name": "windows_eventchannel"
+  },
+  "input": {
+    "type": "log"
+  },
+  "@timestamp": "2026-03-08T22:04:42.987Z",
+  "location": "EventChannel",
+  "id": "1773007482.506544",
+  "timestamp": "2026-03-08T22:04:42.987+0000",
+  "_id": "-l97z5wBhQ3lQpK_RlLa"
+}
